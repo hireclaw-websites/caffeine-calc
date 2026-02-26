@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaffeineCalc - Know When to Stop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="bean">☕</span>
+                <h1>CaffeineCalc</h1>
+            </div>
+            <p class="tagline">Know when to stop drinking coffee</p>
+        </header>
+
+        <main>
+            <div class="calculator-card">
+                <div class="card-header">
+                    <h2>Your Caffeine Dashboard</h2>
+                </div>
+
+                <form id="caffeine-form">
+                    <div class="input-group">
+                        <label for="wake-time">Wake Up Time</label>
+                        <input type="time" id="wake-time" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="bed-time">Target Sleep Time</label>
+                        <input type="time" id="bed-time" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="current-caffeine">Current Caffeine Consumed (mg)</label>
+                        <input type="number" id="current-caffeine" min="0" max="1000" placeholder="e.g., 200" required>
+                        <span class="hint">Daily max: 400mg</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="last-coffee-time">Last Coffee Time</label>
+                        <input type="time" id="last-coffee-time" required>
+                    </div>
+
+                    <button type="submit" class="calculate-btn">
+                        <span class="btn-icon">☕</span>
+                        Calculate
+                    </button>
+                </form>
+
+                <div id="results" class="results hidden">
+                    <div class="status-indicator" id="status-indicator">
+                        <div class="status-icon" id="status-icon">🟢</div>
+                        <div class="status-text" id="status-text">Safe to drink</div>
+                    </div>
+
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="result-label">Remaining Allowance</span>
+                            <span class="result-value" id="remaining-mg">-- mg</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Caffeine Cutoff Time</span>
+                            <span class="result-value" id="cutoff-time">--:--</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Current in System</span>
+                            <span class="result-value" id="current-system">-- mg</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">At Bedtime</span>
+                            <span class="result-value" id="bedtime-level">-- mg</span>
+                        </div>
+                    </div>
+
+                    <div class="message" id="message"></div>
+
+                    <div class="zone-indicator">
+                        <div class="zone-bar">
+                            <div class="zone green-zone" id="green-zone"></div>
+                            <div class="zone yellow-zone" id="yellow-zone"></div>
+                            <div class="zone red-zone" id="red-zone"></div>
+                        </div>
+                        <div class="zone-labels">
+                            <span>Safe</span>
+                            <span>Caution</span>
+                            <span>Stop!</span>
+                        </div>
+                        <div class="zone-marker" id="zone-marker">▼</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>☕ Quick Reference</h3>
+                <div class="reference-grid">
+                    <div class="reference-item">
+                        <span class="drink">Espresso (1 shot)</span>
+                        <span class="mg">~63mg</span>
+                    </div>
+                    <div class="reference-item">
+                        <span class="drink">Drip Coffee (8oz)</span>
+                        <span class="mg">~95mg</span>
+                    </div>
+                    <div class="reference-item">
+                        <span class="drink">Cold Brew (12oz)</span>
+                        <span class="mg">~150mg</span>
+                    </div>
+                    <div class="reference-item">
+                        <span class="drink">Latte (12oz)</span>
+                        <span class="mg">~75mg</span>
+                    </div>
+                    <div class="reference-item">
+                        <span class="drink">Energy Drink</span>
+                        <span class="mg">~160mg</span>
+                    </div>
+                    <div class="reference-item">
+                        <span class="drink">Black Tea (8oz)</span>
+                        <span class="mg">~47mg</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Half-life: 5 hours | Daily max: 400mg | Sleep well! 🌙</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
